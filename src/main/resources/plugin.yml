@@ -1,0 +1,14 @@
+name: SzczesliwaZmianka
+version: ${project.version}
+main: pl.zmianka.ZmiankaPlugin
+api-version: '1.16'
+description: Szczesliwa zmianka z animowanym bossbarem RGB
+commands:
+  zmianka:
+    description: Zarzadzanie Szczesliwa zmianka
+    usage: /zmianka <start [minuty] | stop | status | on | off | reload>
+    aliases: [szczesliwa]
+permissions:
+  zmianka.admin:
+    description: Dostep do /zmianka
+    default: op

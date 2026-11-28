@@ -1,0 +1,99 @@
+# ==========================================================
+#  SzczesliwaZmianka - konfiguracja
+# ==========================================================
+
+# Strefa czasowa, wedlug ktorej liczone sa godziny startu
+timezone: "Europe/Warsaw"
+
+# Czy automatyczne starty sa wlaczone (mozna zmienic komenda /zmianka on|off)
+auto-enabled: true
+
+# Godziny automatycznego startu (format HH:mm)
+times:
+  - "12:00"
+  - "15:00"
+  - "18:00"
+  - "21:00"
+
+# Czas trwania w minutach
+duration-minutes: 10
+
+# Tekst opisujacy bonus, pokazywany na bossbarze ({bonus})
+bonus-text: "&a+szansa na lepszy %"
+
+# ----------------------------------------------------------
+#  Integracja ze StormItemy (lub innym pluginem)
+#  Komendy wykonywane z konsoli. Wpisz tu prawdziwe komendy
+#  StormItemy podnoszace / przywracajace szanse.
+#  Przyklad: "stormitemy szansa zmianka 2"
+# ----------------------------------------------------------
+start-commands: []
+end-commands: []
+
+# ----------------------------------------------------------
+#  Bossbar
+# ----------------------------------------------------------
+bossbar:
+  # Formaty: {title} = animowany gradient RGB, {time} = czas do konca,
+  # {bonus} = bonus-text, {percent} = procent pozostalego czasu
+  # Mozna uzywac &a, &l oraz kolorow RGB w formie &#RRGGBB
+  format: "{title} &8| &f⌛ {time} &8| {bonus}"
+  title-text: "✦ SZCZĘŚLIWA ZMIANKA ✦"
+  bold: true
+
+  # Kolory gradientu RGB (min. 2). Gradient plynie w kółko.
+  gradient:
+    - "#FFD700"
+    - "#FF8C00"
+    - "#FF2D95"
+    - "#B14DFF"
+    - "#00E5FF"
+  # Szybkosc animacji (im wieksza liczba, tym szybciej)
+  animation-speed: 0.015
+
+  # Kolor i styl paska (zwykle kolory vanilli: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW)
+  color: YELLOW
+  # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  style: SOLID
+
+  # W ostatnich X sekundach pasek robi sie czerwony i napis pulsuje
+  warning-seconds: 60
+  warning-color: RED
+  warning-gradient:
+    - "#FF0000"
+    - "#FF7A00"
+    - "#FFFFFF"
+
+# ----------------------------------------------------------
+#  Dzwieki ("" = wylaczony)
+# ----------------------------------------------------------
+sounds:
+  start: "ENTITY_PLAYER_LEVELUP"
+  end: "ENTITY_PLAYER_LEVELUP"
+  warning: "BLOCK_NOTE_BLOCK_PLING"
+
+# ----------------------------------------------------------
+#  Wiadomosci
+# ----------------------------------------------------------
+messages:
+  prefix: "&6&lSZCZĘŚLIWA ZMIANKA &8» "
+  start-broadcast:
+    - ""
+    - "&#FFD700&l✦ SZCZĘŚLIWA ZMIANKA ✦"
+    - "&eRozpoczęła się &6Szczęśliwa zmianka&e! Przez &6{minutes} min &ewiększa szansa na lepszy procent!"
+    - ""
+  start-title: "&#FFD700&l⭐ SZCZĘŚLIWA ZMIANKA ⭐"
+  start-subtitle: "&eWiększa szansa na lepszy procent!"
+  warning: "&eZostało &c{seconds} sekund &edo końca zmianki!"
+  end: "&eSzczęśliwa zmianka dobiegła końca! Do następnej!"
+  stopped: "&cSzczęśliwa zmianka została zakończona przez administrację!"
+  join: "&eTrwa teraz Szczęśliwa zmianka! Większa szansa na lepszy procent!"
+  no-permission: "&cNie masz uprawnień do tej komendy!"
+  already-running: "&cSzczęśliwa zmianka już trwa!"
+  not-running: "&cSzczęśliwa zmianka teraz nie trwa."
+  started: "&aUruchomiono Szczęśliwą zmiankę!"
+  stop-ok: "&aZatrzymano Szczęśliwą zmiankę."
+  auto-on: "&aAutomatyczne zmianki WŁĄCZONE."
+  auto-off: "&cAutomatyczne zmianki WYŁĄCZONE."
+  reloaded: "&aPrzeładowano konfigurację."
+  usage: "&eUżycie: &6/zmianka <start [minuty] | stop | status | on | off | reload>"
